@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>都江堰发展历程时间轴</title>
+  <!-- 引入 timeline.js 库 -->  
+  <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>  
+  <link rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">  
+  <!-- 引入字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>  
+    /* 页面基础样式 - 高级感设计 */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f5f7fa;
+      font-family: 'Noto Sans SC', sans-serif;
+      color: #2c3e50;
+    }
+    
+    /* 时间轴容器 - 精致边框与阴影 */
+    .timeline-wrapper {
+      width: 92%;
+      max-width: 1280px;
+      margin: 25px auto;
+      padding: 0;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    
+    #timeline-embed {
+      width: 100%;
+      height: 580px;
+      min-width: 320px;
+    }
+    
+    /* 标题区域样式 - 高级渐变与精致排版 */
+    .tl-title {
+      padding: 25px 30px !important;
+      min-height: auto !important;
+      background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%);
+      color: white !important;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tl-title::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      transform: translate(50%, -50%);
+    }
+    
+    .tl-title .tl-text {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .tl-title .tl-text h1 {
+      color: white !important;
+      font-size: 28px !important;
+      margin-bottom: 12px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.5px;
+    }
+    
+    .tl-title .tl-text p {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-size: 16px !important;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    
+    /* 事件卡片布局 - 高级卡片设计 */
+    .tl-event:nth-child(even) .tl-content {
+      margin-top: 15px;
+      border-top: 3px solid #2563eb;
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.07);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    
+    .tl-event:nth-child(odd) .tl-content {
+      margin-bottom: 15px;
+      border-bottom: 3px solid #059669;
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(5, 150, 105, 0.07);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    
+    .tl-event .tl-content::before {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: currentColor;
+      transition: width 0.3s ease;
+    }
+    
+    .tl-event .tl-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .tl-event .tl-content:hover::before {
+      width: 100%;
+    }
+    
+    /* 导航时间轴 - 精致导航点 */
+    .tl-highlight .tl-text {
+      white-space: nowrap;
+      font-size: 14px !important;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background-color: rgba(30, 58, 138, 0.1);
+      color: #1e3a8a;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .tl-highlight {
+      margin: 0 12px !important;
+      min-width: auto;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    
+    .tl-highlight::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background-color: #2563eb;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+    
+    .tl-highlight:hover {
+      transform: scale(1.1);
+    }
+    
+    .tl-highlight:hover .tl-text {
+      background-color: rgba(30, 58, 138, 0.15);
+    }
+    
+    .tl-highlight:hover::before {
+      transform: translate(-50%, -50%) scale(1);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+    
+    /* 文字样式 - 高级排版层次 */
+    .tl-headline-title {
+      font-size: 18px !important;
+      margin-bottom: 8px !important;
+      font-weight: 600 !important;
+      color: #1e3a8a;
+      letter-spacing: 0.3px;
+    }
+    
+    .tl-headline-date {
+      font-size: 13px !important;
+      margin-bottom: 10px !important;
+      padding: 3px 8px;
+      background-color: rgba(30, 58, 138, 0.08);
+      border-radius: 4px;
+      display: inline-block;
+      color: #1e3a8a;
+      font-weight: 500;
+    }
+
+    .tl-text p {
+      line-height: 1.7;
+      font-size: 15px;
+      margin: 0;
+      color: #374151;
+      letter-spacing: 0.1px;
+    }
+    
+    .tl-text h2 {
+      font-size: 16px !important;
+      margin-bottom: 8px !important;
+      color: #1e3a8a;
+      font-weight: 600 !important;
+    }
+    
+    /* 导航栏 - 高级控制按钮 */
+    .tl-navigation {
+      padding: 12px 0 !important;
+      border-top: 1px solid #f1f5f9 !important;
+      background-color: #ffffff;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .tl-next, .tl-previous {
+      padding: 8px 18px !important;
+      font-size: 14px !important;
+      margin: 0 !important;
+      background-color: #ffffff !important;
+      color: #1e3a8a !important;
+      border: 1px solid #dbeafe !important;
+      border-radius: 6px !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      font-weight: 500 !important;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .tl-next::after {
+      content: '→';
+    }
+    
+    .tl-previous::before {
+      content: '←';
+    }
+    
+    .tl-next:hover, .tl-previous:hover {
+      background-color: #1e3a8a !important;
+      color: white !important;
+      border-color: #1e3a8a !important;
+      transform: translateY(-2px);
+    }
+    
+    /* 时间轴轨道 - 精致时间线 */
+    .tl-track {
+      height: 60px !important;
+      padding-top: 20px;
+      background-color: #ffffff;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      position: relative;
+    }
+    
+    .tl-track::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #059669 0%, #2563eb 100%);
+    }
+    
+    .tl-slides-container {
+      padding: 15px 0 !important;
+    }
+    
+    /* 隐藏非必要元素 */
+    .tl-credit, .tl-media, .tl-time-label {
+      display: none !important;
+    }
+    
+    /* 时间轴中心线样式 */
+    .tl-line {
+      background: linear-gradient(to bottom, #059669 0%, #2563eb 100%) !important;
+      width: 3px !important;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+    }
+    
+    /* 移动设备适配 - 保持高级感 */
+    @media (max-width: 768px) {
+      .timeline-wrapper {
+        width: 96%;
+        margin: 15px auto;
+        border-radius: 8px;
+      }
+      
+      #timeline-embed {
+        height: 550px;
+      }
+      
+      .tl-title {
+        padding: 20px 15px !important;
+      }
+      
+      .tl-title .tl-text h1 {
+        font-size: 24px !important;
+      }
+      
+      .tl-event:nth-child(even) .tl-content,
+      .tl-event:nth-child(odd) .tl-content {
+        padding: 15px 18px;
+      }
+    }
+  </style>  
+</head>
+<body>  
+  <div class="timeline-wrapper">
+    <div id="timeline-embed"></div>
+  </div>
+
+  <script>  
+    // 时间轴数据保持不变，限定在公元前400年到2030年
+    const timelineData = {  
+      "title": {  
+        "media": {  
+          "url": "",  // 保持无首图
+          "caption": "",  
+          "credit": ""
+        },  
+        "text": {  
+          "headline": "都江堰发展历程",  
+          "text": "<p>跨越千年的水利奇迹，见证中华文明的治水智慧</p>"
+        }  
+      },  
+      "events": [
+        // 工程诞生期
+        {
+          "start_date": { "year": -400 },
+          "headline": "古蜀治水探索",
+          "text": {
+            "headline": "早期治水尝试",
+            "text": "约公元前400年：古蜀先民开始在岷江流域进行治水探索，为都江堰堰建设奠定基础。"
+          },
+          "display_date": "约公元前400年"
+        },
+        {  
+          "start_date": { "year": -316 },  
+          "headline": "秦灭巴蜀",  
+          "text": {
+            "headline": "工程奠基开端",
+            "text": "前316年：秦灭巴蜀，为都江堰建设奠定区域基础。"
+          },  
+          "display_date": "-316年"
+        },  
+        {  
+          "start_date": { "year": -276 },  
+          "end_date": { "year": -251 },  
+          "headline": "李冰建都江堰",  
+          "text": {
+            "headline": "工程创建",
+            "text": "前276-前251年：秦蜀守李冰创建都江堰，采用鱼嘴、飞沙堰、宝瓶口三大主体工程。"
+          },  
+          "display_date": "-276至-251年"
+        },  
+        {  
+          "start_date": { "year": -256 },  
+          "headline": "修建宝瓶口",  
+          "text": {
+            "headline": "关键工程建成",
+            "text": "前256年：李冰率民众开凿宝瓶口，形成内江内江灌溉系统。"
+          },  
+          "display_date": "-256年"
+        },  
+
+        // 缓慢成长期
+        {  
+          "start_date": { "year": -145 },  
+          "headline": "西汉扩灌区",  
+          "text": {
+            "headline": "西汉工程拓展",
+            "text": "前145年：西汉蜀守文翁扩大灌区范围，延伸至成都平原。"
+          },  
+          "display_date": "-145年"
+        },  
+        {  
+          "start_date": { "year": 168 },  
+          "headline": "东汉修都江堰",  
+          "text": {
+            "headline": "东汉修缮",
+            "text": "168年：东汉设立都水掾，专门负责都江堰的维护修缮。"
+          },  
+          "display_date": "168年"
+        },  
+        {  
+          "start_date": { "year": 227 },  
+          "end_date": { "year": 234 },  
+          "headline": "诸葛亮设堰官",  
+          "text": {
+            "headline": "组织制度建设",
+            "text": "227-234年：诸葛亮设立堰官，征调丁夫负责维护。"
+          },  
+          "display_date": "227至234年"
+        },  
+        {  
+          "start_date": { "year": 627 },  
+          "end_date": { "year": 740 },  
+          "headline": "唐扩展工程",  
+          "text": {
+            "headline": "唐代工程完善",
+            "text": "627-740年：唐朝兴修侍郎堰，扩大灌区至彭州、新繁等地。"
+          },  
+          "display_date": "627至740年"
+        },  
+        {  
+          "start_date": { "year": 874 },  
+          "end_date": { "year": 877 },  
+          "headline": "唐建罗城堰",  
+          "text": {
+            "headline": "唐代重要工程",
+            "text": "874-877年：唐朝修筑罗城堰，兴建北江郫河闸堰。"
+          },  
+          "display_date": "874至877年"
+        },  
+        {  
+          "start_date": { "year": 967 },  
+          "end_date": { "year": 1108 },  
+          "headline": "宋完善岁修",  
+          "text": {
+            "headline": "宋代制度细化",
+            "text": "967-1108年：宋代制定离堆水则，完善岁修制度。"
+          },  
+          "display_date": "967至1108年"
+        },  
+        {  
+          "start_date": { "year": 1097 },  
+          "headline": "宋建石鱼嘴",  
+          "text": {
+            "headline": "宋代工程改进",
+            "text": "1097年：宋朝将鱼嘴改为石砌结构，提高工程耐久性。"
+          },  
+          "display_date": "1097年"
+        },  
+        {  
+          "start_date": { "year": 1335 },  
+          "headline": "元修堰渠",  
+          "text": {
+            "headline": "元代工程维护",
+            "text": "1335年：元朝吉当普改建古堰渠首，采用铸铁龟输水。"
+          },  
+          "display_date": "1335年"
+        },  
+        {  
+          "start_date": { "year": 1490 },  
+          "headline": "明设水利佥事",  
+          "text": {
+            "headline": "明代管理强化",
+            "text": "1490年：明朝设立水利佥事，专门管理都江堰工程及灌区事务。"
+          },  
+          "display_date": "1490年"
+        },  
+        {  
+          "start_date": { "year": 1550 },  
+          "headline": "明铸铁鱼嘴",  
+          "text": {
+            "headline": "明代技术革新",
+            "text": "1550年：陈于陛主持铸铁鱼嘴，优化工程结构。"
+          },  
+          "display_date": "1550年"
+        },  
+        {  
+          "start_date": { "year": 1728 },  
+          "headline": "清设水利同知",  
+          "text": {
+            "headline": "清代管理细化",
+            "text": "1728年：清朝设立水利同知，专司都江堰工程管理与岁修。"
+          },  
+          "display_date": "1728年"
+        },  
+        {  
+          "start_date": { "year": 1874 },  
+          "headline": "胡圻编治水经",  
+          "text": {
+            "headline": "清代技术总结",
+            "text": "1874年：胡圻编成《治水三字经》，系统总结都江堰治水经验。"
+          },  
+          "display_date": "1874年"
+        },  
+        {  
+          "start_date": { "year": 1877 },  
+          "headline": "丁宝桢修堰",  
+          "text": {
+            "headline": "清代大修工程",
+            "text": "1877年：丁宝桢主持大修都江堰，采用铸铁石拦水。"
+          },  
+          "display_date": "1877年"
+        },  
+
+        // 快速扩展期
+        {  
+          "start_date": { "year": 1912 },  
+          "headline": "改水利同知",  
+          "text": {
+            "headline": "近代管理调整",
+            "text": "1912年：改水利同知为水利委员，管理体制近代化。"
+          },  
+          "display_date": "1912年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 1935 },  
+          "headline": "设四川水利局",  
+          "text": {
+            "headline": "近代制度升级",
+            "text": "1935年：设立四川省水利局，系统管理全省水利工程。"
+          },  
+          "display_date": "1935年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 1949 },  
+          "end_date": { "year": 1950 },  
+          "headline": "解放后抢修",  
+          "text": {
+            "headline": "战后工程恢复",
+            "text": "1949-1950年：解放后立即组织抢修都江堰，恢复工程功能。"
+          },  
+          "display_date": "1949至1950年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 1950 },  
+          "headline": "设川西堰管处",  
+          "text": {
+            "headline": "现代管理起步",
+            "text": "1950年：设立川西都江堰管理处，建立现代管理体系。"
+          },  
+          "display_date": "1950年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 1953 },  
+          "end_date": { "year": 1956 },  
+          "headline": "建官渠堰",  
+          "text": {
+            "headline": "现代灌区拓展",
+            "text": "1953-1956年：官渠堰（人民渠）、东山灌区（东风渠）建成。"
+          },  
+          "display_date": "1953至1956年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 1973 },  
+          "headline": "建外江枢纽",  
+          "text": {
+            "headline": "现代工程改造",
+            "text": "1973年：修建外江枢纽闸，优化水资源调度能力。"
+          },  
+          "display_date": "1973年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 1978 },  
+          "headline": "设省堰管局",  
+          "text": {
+            "headline": "管理体系升级",
+            "text": "1978年：设立四川省都江堰管理局，强化统筹管理职能。"
+          },  
+          "display_date": "1978年",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 2000 },  
+          "headline": "列入世界遗产",  
+          "text": {
+            "headline": "国际认可",
+            "text": "2000年11月：都江堰被列入世界文化遗产名录。"
+          },  
+          "display_date": "2000年11月",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 2010 },  
+          "headline": "数字化管理系统",  
+          "text": {
+            "headline": "现代管理",
+            "text": "2010年7月：建成都江堰数字化管理系统，实现智能调度。"
+          },  
+          "display_date": "2010年7月",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 2014 },  
+          "headline": "生态灌区建设",  
+          "text": {
+            "headline": "生态保护",
+            "text": "2014年4月：启动生态灌区建设项目，注重水资源保护。"
+          },  
+          "display_date": "2014年4月",
+          "group": "modern"
+        },  
+        {  
+          "start_date": { "year": 2023 },  
+          "headline": "世界灌溉工程遗产",  
+          "text": {
+            "headline": "荣誉加身",
+            "text": "2023年6月：都江堰入选世界灌溉工程遗产名录。"
+          },  
+          "display_date": "2023年6月",
+          "group": "modern"
+        },
+        // 2030年作为时间轴终点
+        {  
+          "start_date": { "year": 2030 },  
+          "headline": "可持续发展规划",  
+          "text": {
+            "headline": "未来展望",
+            "text": "2030年：都江堰水利工程持续发挥作用，成为古代智慧与现代科技结合的典范。"
+          },  
+          "display_date": "2030年",
+          "group": "modern"
+        }
+      ]  
+    };
+
+    // 初始化时间轴，保持配置优化
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        if (window.TL && window.TL.Timeline) {
+          const timeline = new TL.Timeline('timeline-embed', timelineData, {  
+            groupBy: false,
+            groupLayout: 'alternating',
+            startAtEnd: false,
+            language: 'zh-cn',
+            navigation: true,
+            scale_factor: 8,  // 保持紧凑的时间轴
+            slide_padding_lr: 8,
+            timeline_height: 60,
+            event_creation_date: false,
+            default_bg_color: {r:255, g:255, b:255},
+            use_bc: true,
+            initial_zoom: 1
+          });
+        } else {
+          throw new Error("Timeline库加载失败");
+        }
+      } catch (error) {
+        console.error('时间轴初始化失败：', error);
+        const container = document.getElementById('timeline-embed');
+        if (container) {
+          container.innerHTML = '<div style="padding: 20px; color: #dc2626; font-size: 16px; text-align: center; background-color: #fef2f2; border-radius: 8px; margin: 20px;">时间轴加载失败，请检查网络连接后刷新页面</div>';
+        }
+      }
+    });
+  </script>  
+</body>  
+</html>
+    
